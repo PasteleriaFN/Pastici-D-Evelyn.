@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasteleria Fina - Pasticié D' Evelyn</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #faa1e7;
+            --primary-light: hsl(313, 90%, 81%);
+            --primary-dark: #f698eb;
+            --secondary: #2c3e50;
+            --accent: #f39c12;
+            --accent-light: #f1c40f;
+            --cream: #fdf6e3;
+            --cream-dark: #f5e6c8;
+            --chocolate: #5d4037;
+            --vanilla: #fff8e7;
+            --white: #ffffff;
+            --gray: #7f8c8d;
+            --gray-light: #bdc3c7;
+            --dark: #2c3e50;
+            --text: #2c3e50;
+            --text-light: #7f8c8d;
+            --light-bg: #fdf6e3;
+            --card-bg: #fff8e7;
+            --border: #f5e6c8;
+            --gold: #f1c40f;
+            --whatsapp: #25D366;
+            --yape: #7b2d8b;
+            --plin: #00b4d8;
+            --visa: #1a1f71;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light-bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-title { font-size: 2.2rem; color: var(--dark); text-align: center; margin-bottom: 8px; }
+        .section-subtitle { text-align: center; color: var(--text-light); margin-bottom: 40px; font-size: 0.95rem; }
+        .btn { padding: 12px 28px; border-radius: 50px; font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,149,108,0.4); }
+        .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: #fff; }
+        .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+        .btn-whatsapp:hover { background: #1da851; transform: translateY(-2px); }
+        .btn-block { width: 100%; justify-content: center; }
+        .btn-link { color: var(--primary); font-size: 0.85rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+        .btn-link:hover { gap: 8px; }
+
+        /* ===== PROMO BANNER ===== */
+        #promoBanner {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 50%, var(--primary) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+            color: var(--secondary);
+            text-align: center;
+            padding: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: none;
+            position: relative;
+            z-index: 200;
+        }
+        #promoBanner.show { display: block; }
+        #promoBanner i { margin: 0 6px; }
+        @keyframes shimmer { 0%{background-position:0%} 100%{background-position:200%} }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(253,246,227,0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            transition: box-shadow 0.3s;
+        }
+        .header.scrolled { box-shadow: var(--shadow); }
+        .header .container { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo i { font-size: 1.6rem; color: var(--primary); }
+        .logo-main { display: block; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.05rem; color: var(--dark); line-height: 1; }
+        .logo-sub { display: block; font-size: 0.72rem; color: var(--primary); font-style: italic; }
+        .nav-menu { display: flex; gap: 28px; list-style: none; }
+        .nav-menu a { text-decoration: none; color: var(--text); font-weight: 500; font-size: 0.88rem; position: relative; transition: color 0.3s; }
+        .nav-menu a::after { content:''; position:absolute; bottom:-3px; left:0; width:0; height:2px; background:var(--primary); transition:width 0.3s; }
+        .nav-menu a:hover, .nav-menu a.active { color: var(--primary); }
+        .nav-menu a:hover::after, .nav-menu a.active::after { width: 100%; }
+        .header-icons { display: flex; gap: 6px; align-items: center; }
+        .icon-btn { background: none; border: none; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text); font-size: 1rem; transition: all 0.3s; text-decoration: none; position: relative; }
+        .icon-btn:hover { background: var(--secondary); color: var(--primary); }
+        .cart-count { position: absolute; top: 2px; right: 2px; background: var(--primary); color: #fff; border-radius: 50%; width: 16px; height: 16px; font-size: 0.6rem; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--text); }
+
+        /* ===== SEARCH OVERLAY ===== */
+        .search-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(44, 26, 14, 0.7);
+            backdrop-filter: blur(6px);
+            z-index: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 80px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .search-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .search-box {
+            width: 100%;
+            max-width: 660px;
+            padding: 0 20px;
+            position: relative;
+        }
+        .search-input-wrap {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border-radius: 60px;
+            padding: 6px 6px 6px 22px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: searchDrop 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
+        }
+        @keyframes searchDrop {
+            from { transform: translateY(-30px) scale(0.95); opacity: 0; }
+            to   { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .search-input-wrap i.fa-search {
+            color: var(--primary);
+            font-size: 1.05rem;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        #searchInput {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 1.05rem;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background: transparent;
+        }
+        #searchInput::placeholder { color: #bdc3c7; }
+        .search-close-btn {
+            background: var(--cream);
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        .search-close-btn:hover { background: var(--primary); color: #fff; }
+
+        .search-results {
+            width: 100%;
+            max-width: 660px;
+            padding: 0 20px;
+            margin-top: 14px;
+            max-height: calc(100vh - 220px);
+            overflow-y: auto;
+        }
+        .search-results::-webkit-scrollbar { width: 4px; }
+        .search-results::-webkit-scrollbar-track { background: transparent; }
+        .search-results::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 4px; }
+
+        .search-hint {
+            text-align: center;
+            color: rgba(255,255,255,0.55);
+            font-size: 0.85rem;
+            padding: 24px 0;
+        }
+        .search-hint i { display: block; font-size: 2rem; margin-bottom: 10px; opacity: 0.4; }
+
+        .search-category-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255,255,255,0.45);
+            margin: 16px 0 8px;
+            padding-left: 4px;
+        }
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 16px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        .search-result-item:hover {
+            background: rgba(255,255,255,0.16);
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+        .search-result-img {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: var(--secondary);
+        }
+        .search-result-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: rgba(250,161,231,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+        .search-result-info { flex: 1; min-width: 0; }
+        .search-result-info h4 {
+            font-size: 0.92rem;
+            color: #fff;
+            margin-bottom: 3px;
+            font-family: 'Playfair Display', serif;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .search-result-info p {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.55);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .search-result-info .s-cat {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            background: rgba(250,161,231,0.25);
+            color: var(--primary);
+            border-radius: 50px;
+            padding: 2px 8px;
+            margin-bottom: 4px;
+            text-transform: capitalize;
+        }
+        .search-result-price {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+        .search-add-btn {
+            background: var(--primary);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #fff;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        .search-add-btn:hover { background: var(--primary-dark); transform: scale(1.1); }
+
+        .search-no-results {
+            text-align: center;
+            color: rgba(255,255,255,0.55);
+            padding: 32px 0;
+        }
+        .search-no-results i { font-size: 2.5rem; display: block; margin-bottom: 12px; opacity: 0.35; }
+        .search-no-results strong { display: block; font-size: 1rem; color: rgba(255,255,255,0.8); margin-bottom: 6px; }
+
+        .search-count {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.4);
+            text-align: right;
+            padding: 0 4px 8px;
+        }
+
+        /* highlight matched text */
+        .hl { background: rgba(250,161,231,0.35); border-radius: 3px; padding: 0 2px; color: #fff; font-weight: 600; }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 88vh;
+            background: linear-gradient(135deg, #2c3e50 0%, #5d4037 60%, #faa1e7 100%);
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400') center/cover;
+            opacity: 0.18;
+        }
+        .hero-content { text-align: center; color: #fff; position: relative; z-index: 2; padding: 40px 20px; }
+        .hero-label { display: inline-block; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); padding: 6px 20px; border-radius: 50px; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; }
+        .hero-content h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.2; margin-bottom: 16px; }
+        .hero-content h1 span { color: var(--gold); }
+        .hero-content p { font-size: 1rem; opacity: 0.85; max-width: 520px; margin: 0 auto 32px; line-height: 1.7; }
+        .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .hero-scroll { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.5); animation: bounce 2s infinite; }
+        @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+        /* ===== CATEGORIES ===== */
+        .categories { padding: 100px 0; background: var(--white); }
+        .category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+        .category-card { background: var(--white); border-radius: 18px; overflow: hidden; border: 1px solid var(--border); transition: all 0.3s; cursor: pointer; }
+        .category-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+        .category-img { height: 160px; overflow: hidden; background: var(--secondary); }
+        .category-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.4s; }
+        .category-card:hover .category-img img { transform: scale(1.07); }
+        .category-info { padding: 18px; }
+        .category-info i { font-size: 1.4rem; color: var(--primary); margin-bottom: 8px; }
+        .category-info h3 { font-size: 1.1rem; margin-bottom: 4px; }
+        .category-info p { font-size: 0.8rem; color: var(--text-light); margin-bottom: 10px; }
+
+        /* ===== PRODUCTS ===== */
+        .products { padding: 60px 0; background: var(--cream); }
+        .product-filters { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 36px; }
+        .filter-btn { padding: 8px 20px; border-radius: 50px; border: 2px solid var(--border); background: var(--card-bg); color: var(--text); font-weight: 500; font-size: 0.85rem; cursor: pointer; transition: all 0.3s; }
+        .filter-btn.active, .filter-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+        .product-card { background: var(--white); border-radius: 18px; overflow: hidden; border: 1px solid var(--border); position: relative; transition: all 0.3s; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .product-badge { position: absolute; top: 14px; left: 14px; z-index: 3; padding: 4px 12px; border-radius: 50px; font-size: 0.72rem; font-weight: 700; }
+        .product-badge.bestseller { background: var(--gold); color: var(--dark); }
+        .product-badge.new { background: #4caf50; color: #fff; }
+        .product-badge.promo { background: #e53935; color: #fff; }
+        .product-badge.stock { background: #2196f3; color: #fff; }
+        .product-image { position: relative; height: 200px; background: var(--secondary); overflow: hidden; }
+        .product-image img { width:100%; height:100%; object-fit:cover; transition:transform 0.4s; }
+        .product-card:hover .product-image img { transform: scale(1.05); }
+        .product-overlay { position: absolute; inset: 0; background: rgba(44,26,14,0.55); display: flex; align-items: flex-end; justify-content: center; gap: 10px; padding: 16px; opacity: 0; transition: opacity 0.3s; }
+        .product-card:hover .product-overlay { opacity: 1; }
+        .action-btn { padding: 9px 18px; border-radius: 50px; border: none; cursor: pointer; font-weight: 600; font-size: 0.8rem; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
+        .action-btn.add-to-cart { background: var(--primary); color: #fff; }
+        .action-btn.add-to-cart:hover { background: var(--primary-dark); }
+        .action-btn.wishlist { background: #fff; color: #e53935; width: 38px; padding: 0; justify-content: center; }
+        .product-info { padding: 16px; }
+        .product-info h3 { font-size: 1rem; margin-bottom: 5px; }
+        .product-desc { font-size: 0.8rem; color: var(--text-light); margin-bottom: 12px; line-height: 1.5; }
+        .product-meta { display: flex; justify-content: space-between; align-items: center; }
+        .current-price { font-size: 1.15rem; font-weight: 700; color: var(--primary); }
+        .old-price { font-size: 0.8rem; text-decoration: line-through; color: var(--text-light); margin-left: 4px; }
+        .product-rating { display: flex; align-items: center; gap: 4px; font-size: 0.82rem; }
+        .product-rating i { color: var(--gold); }
+        .stock-badge { font-size: 0.72rem; padding: 2px 8px; border-radius: 50px; background: #e8f5e9; color: #2e7d32; font-weight: 600; margin-top: 6px; display: inline-block; }
+        .stock-badge.low { background: #fff3e0; color: #e65100; }
+        .stock-badge.out { background: #ffebee; color: #c62828; }
+
+        /* ===== BEBIDAS ===== */
+        .drinks { padding: 60px 0; background: var(--vanilla); }
+
+        /* ===== POSTRES EN STOCK ===== */
+        .stock-section { padding: 60px 0; background: var(--white); }
+        .stock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+        .stock-item { background: var(--cream); border: 1px solid var(--cream-dark); border-radius: 14px; padding: 16px; display: flex; align-items: center; gap: 12px; transition: all 0.3s; }
+        .stock-item:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+        .stock-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--cream-dark); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+        .stock-info h4 { font-size: 0.88rem; margin-bottom: 2px; }
+        .stock-info .qty { font-size: 0.75rem; color: var(--text-light); }
+        .stock-dot { width: 8px; height: 8px; border-radius: 50%; margin-left: auto; flex-shrink: 0; }
+        .stock-dot.available { background: #4caf50; }
+        .stock-dot.low { background: #ff9800; }
+        .stock-dot.out { background: #f44336; }
+
+        /* ===== ABOUT ===== */
+        .about { padding: 100px 0; background: var(--cream); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-images { position: relative; }
+        .about-img-main { border-radius: 20px; overflow: hidden; height: 380px; }
+        .about-img-main img { width:100%; height:100%; object-fit:cover; }
+        .about-img-small { position: absolute; bottom: -20px; right: -20px; width: 160px; height: 160px; border-radius: 16px; overflow: hidden; border: 5px solid var(--white); box-shadow: var(--shadow); }
+        .about-img-small img { width:100%; height:100%; object-fit:cover; }
+        .about-badge { position: absolute; top: 20px; left: -20px; background: var(--primary); color: var(--secondary); padding: 14px 20px; border-radius: 14px; font-family: 'Playfair Display', serif; font-size: 0.85rem; text-align: center; box-shadow: var(--shadow); font-weight: 700; }
+        .about-label { color: var(--primary); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; display: block; margin-bottom: 12px; }
+        .about-content h2 { font-size: 2rem; margin-bottom: 20px; }
+        .about-content p { color: var(--text-light); line-height: 1.8; margin-bottom: 14px; font-size: 0.92rem; }
+        .stat-item { margin-top: 24px; }
+        .stat-num { font-size: 2rem; font-weight: 700; color: var(--primary); font-family: 'Playfair Display', serif; }
+        .stat-label { font-size: 0.85rem; color: var(--text-light); display: block; }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials { padding: 100px 0; background: var(--white); }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        .testimonial-card { background: var(--white); border-radius: 18px; padding: 28px; position: relative; }
+        .testimonial-card.featured { background: var(--primary); color: #fff; }
+        .testimonial-card.featured p, .testimonial-card.featured .testimonial-author span { color: rgba(255,255,255,0.85); }
+        .testimonial-quote i { font-size: 1.5rem; color: var(--primary); margin-bottom: 14px; }
+        .testimonial-card.featured .testimonial-quote i { color: rgba(255,255,255,0.6); }
+        .testimonial-card > p { font-size: 0.88rem; line-height: 1.7; margin-bottom: 20px; color: var(--text-light); }
+        .testimonial-author { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .testimonial-author img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+        .testimonial-author h4 { font-size: 0.9rem; }
+        .testimonial-author span { font-size: 0.75rem; color: var(--text-light); }
+        .testimonial-stars { color: var(--gold); font-size: 0.8rem; display: flex; gap: 2px; }
+
+        /* ===== NEWSLETTER ===== */
+        .newsletter { padding: 60px 0; background: linear-gradient(135deg, var(--secondary) 0%, #1a252f 100%); }
+        .newsletter-content { text-align: center; color: #fff; }
+        .newsletter-icon { font-size: 2.5rem; color: var(--gold); margin-bottom: 16px; }
+        .newsletter-content h2 { margin-bottom: 10px; }
+        .newsletter-content p { color: rgba(255,255,255,0.7); margin-bottom: 28px; }
+        .newsletter-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; }
+        .newsletter-form input { flex: 1; padding: 12px 20px; border-radius: 50px; border: none; background: rgba(255,255,255,0.1); color: #fff; outline: none; font-size: 0.9rem; }
+        .newsletter-form input::placeholder { color: rgba(255,255,255,0.5); }
+
+        /* ===== PAYMENT SECTION ===== */
+        .payment-section { padding: 60px 0; background: var(--cream); }
+        .payment-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 500px; margin: 0 auto 32px; }
+        .payment-card { background: var(--vanilla); border: 2px solid var(--border); border-radius: 18px; padding: 22px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; transition: all 0.3s; position: relative; }
+        .payment-card:hover, .payment-card.selected { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(200,149,108,0.18); }
+        .payment-card .pay-logos { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; }
+        .pay-logo-badge { border-radius: 10px; padding: 4px 10px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.5px; }
+        .pay-logo-badge.yape { background: #7b2d8b; color: #fff; }
+        .pay-logo-badge.plin { background: #00b4d8; color: #fff; }
+        .pay-logo-badge.visa { background: #1a1f71; color: #fff; }
+        .pay-logo-badge.mastercard { background: linear-gradient(90deg, #eb001b 0%, #f79e1b 100%); color: #fff; }
+        .pay-logo-badge.pagoefectivo { background: #f5a623; color: #fff; font-size: 0.65rem; }
+        .payment-card .pay-label { font-size: 0.75rem; color: var(--text-light); }
+        .payment-card .pay-limits { font-size: 0.72rem; color: var(--text-light); line-height: 1.5; text-align: center; }
+        .payment-day-banner { background: linear-gradient(90deg, var(--secondary) 0%, var(--chocolate) 100%); color: #fff; border-radius: 16px; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; max-width: 500px; margin: 0 auto 28px; gap: 12px; }
+        .payment-day-banner .pay-day-info { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .payment-day-banner .pay-day-logos { display: flex; gap: 6px; }
+        .payment-day-banner .pay-day-amount { font-size: 1.6rem; font-weight: 800; color: #fff; margin-left: auto; padding: 0 12px; }
+        .payment-day-banner .btn-gold { background: #d4a017; color: #fff; border-radius: 10px; padding: 10px 20px; border: none; font-weight: 700; cursor: pointer; font-size: 0.85rem; white-space: nowrap; }
+
+        /* ===== RESERVATION ===== */
+        .reservation { padding: 70px 0; background: linear-gradient(135deg, var(--secondary) 0%, var(--chocolate) 100%); }
+        .reservation .section-title, .reservation .section-subtitle { color: #fff; }
+        .reservation .section-subtitle { color: rgba(255,255,255,0.7); }
+        .reservation-form { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(10px); border-radius: 24px; padding: 36px; max-width: 640px; margin: 0 auto; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: rgba(255,255,255,0.8); margin-bottom: 7px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.09); color: #fff; font-size: 0.9rem; font-family: 'Poppins', sans-serif;
+            outline: none; transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+        .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.4); }
+        .form-group select option { background: var(--dark); color: #fff; }
+        .form-group textarea { resize: vertical; min-height: 90px; }
+        .form-optional { font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-left: 4px; }
+        .reservation-success { display: none; text-align: center; color: #fff; padding: 30px; }
+        .reservation-success i { font-size: 3rem; color: var(--gold); margin-bottom: 16px; }
+
+        /* ===== BUZON ===== */
+        .buzon { padding: 70px 0; background: var(--cream); }
+        .buzon-form { background: var(--vanilla); border-radius: 24px; padding: 36px; max-width: 580px; margin: 0 auto; box-shadow: var(--shadow); }
+        .buzon-form .form-group label { color: var(--text); }
+        .buzon-form input, .buzon-form select, .buzon-form textarea {
+            width: 100%; padding: 12px 16px; border-radius: 12px; border: 1.5px solid var(--border);
+            background: var(--cream); color: var(--text); font-size: 0.9rem; font-family: 'Poppins', sans-serif;
+            outline: none; transition: border-color 0.3s;
+        }
+        .buzon-form input:focus, .buzon-form select:focus, .buzon-form textarea:focus { border-color: var(--primary); }
+        .buzon-form select option { background: #fff; }
+        .buzon-success { display: none; text-align: center; padding: 30px; }
+        .buzon-success i { font-size: 3rem; color: var(--primary); margin-bottom: 16px; }
+
+        /* ===== CONTACT / FOOTER ===== */
+        .contact-strip { padding: 50px 0; background: var(--cream-dark); border-top: 1px solid var(--border); }
+        .contact-strip .container { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+        .contact-cta { background: var(--primary); color: var(--secondary); border-radius: 18px; padding: 28px 36px; flex: 1; min-width: 260px; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; transition: transform 0.3s; }
+        .contact-cta:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+        .contact-cta i { font-size: 2.2rem; }
+        .contact-cta h3 { font-size: 1.1rem; }
+        .contact-cta p { font-size: 0.82rem; opacity: 0.85; }
+        .contact-cta.whatsapp { background: var(--whatsapp); color: #fff; }
+        .contact-cta.maps { background: #4285f4; color: #fff; }
+
+        .footer { background: var(--chocolate); color: rgba(255,255,255,0.8); padding: 60px 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 36px; margin-bottom: 36px; }
+        .footer-brand .logo { margin-bottom: 14px; }
+        .footer-brand .logo-main, .footer-brand .logo-sub { color: #fff; }
+        .footer-brand p { font-size: 0.83rem; color: rgba(255,255,255,0.55); margin-bottom: 18px; }
+        .footer-social { display: flex; gap: 10px; }
+        .footer-social a { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.85rem; transition: all 0.3s; text-decoration: none; }
+        .footer-social a:hover { background: var(--primary); transform: translateY(-2px); }
+        .footer-links h4 { font-size: 0.95rem; margin-bottom: 14px; color: #fff; }
+        .footer-links ul { list-style: none; }
+        .footer-links ul li { margin-bottom: 8px; }
+        .footer-links ul li a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.83rem; transition: color 0.3s; }
+        .footer-links ul li a:hover { color: var(--gold); }
+        .footer-contact h4 { font-size: 0.95rem; margin-bottom: 14px; color: #fff; }
+        .footer-contact p { font-size: 0.82rem; color: rgba(255,255,255,0.55); margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px; }
+        .footer-contact p i { color: var(--primary); margin-top: 2px; flex-shrink: 0; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+        .footer-payments { display: flex; gap: 10px; font-size: 1.5rem; color: rgba(255,255,255,0.5); }
+
+        /* ===== CART SIDEBAR ===== */
+        .cart-sidebar { position: fixed; top: 0; right: -380px; width: 360px; height: 100%; background: var(--white); z-index: 999; box-shadow: -8px 0 40px rgba(44,26,14,0.2); transition: right 0.4s cubic-bezier(0.4,0,0.2,1); display: flex; flex-direction: column; }
+        .cart-sidebar.active { right: 0; }
+        .cart-header { padding: 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .cart-header h3 { font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+        .close-cart { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-light); }
+        .cart-items { flex: 1; overflow-y: auto; padding: 16px; }
+        .cart-empty { text-align: center; color: var(--text-light); padding: 40px 20px; }
+        .cart-empty i { font-size: 3rem; margin-bottom: 12px; opacity: 0.3; }
+        .cart-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+        .cart-item-details { flex: 1; }
+        .cart-item-details h4 { font-size: 0.88rem; }
+        .cart-item-details p { font-size: 0.78rem; color: var(--text-light); }
+        .cart-item-qty { display: flex; align-items: center; gap: 8px; }
+        .qty-btn { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--border); background: var(--light-bg); cursor: pointer; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .qty-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .cart-item-price { font-weight: 700; font-size: 0.88rem; color: var(--primary); min-width: 55px; text-align: right; }
+        .remove-item { background: none; border: none; color: #e53935; cursor: pointer; font-size: 0.85rem; opacity: 0.6; }
+        .remove-item:hover { opacity: 1; }
+        .cart-footer { padding: 20px; border-top: 1px solid var(--border); }
+        .cart-total { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 14px; font-size: 1rem; }
+        .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 998; opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+        .cart-overlay.active { opacity: 1; pointer-events: all; }
+
+        /* ===== TOAST ===== */
+        .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--secondary); color: #fff; padding: 12px 24px; border-radius: 50px; font-size: 0.88rem; display: flex; align-items: center; gap: 8px; z-index: 9999; transition: transform 0.4s; box-shadow: var(--shadow); }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+        .toast i { color: var(--accent-light); }
+
+        /* ===== MODAL ===== */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 500; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .modal-overlay.show { display: flex; }
+        .modal { background: var(--white); border-radius: 24px; padding: 36px; max-width: 480px; width: 100%; position: relative; animation: modalIn 0.3s; }
+        @keyframes modalIn { from{transform:scale(0.92) translateY(20px);opacity:0} to{transform:scale(1) translateY(0);opacity:1} }
+        .modal-close { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--text-light); }
+        .modal h3 { font-size: 1.3rem; margin-bottom: 20px; }
+
+        /* ===== PROMO MODAL ===== */
+        .promo-modal-img { width: 100%; height: 180px; object-fit: cover; border-radius: 14px; margin-bottom: 16px; }
+        .promo-tag { display: inline-block; background: #e53935; color: #fff; border-radius: 50px; padding: 4px 14px; font-size: 0.78rem; font-weight: 700; margin-bottom: 10px; }
+        .promo-countdown { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }
+        .countdown-item { text-align: center; background: var(--secondary); color: #fff; border-radius: 10px; padding: 10px 14px; min-width: 54px; }
+        .countdown-item .num { font-size: 1.5rem; font-weight: 800; font-family: 'Playfair Display', serif; display: block; }
+        .countdown-item .lbl { font-size: 0.62rem; color: rgba(255,255,255,0.55); text-transform: uppercase; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .about-grid, .footer-grid { grid-template-columns: 1fr; }
+            .about-images { display: none; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 640px) {
+            .nav-menu { display: none; position: fixed; top: 70px; left: 0; right: 0; background: var(--white); padding: 20px; flex-direction: column; border-bottom: 1px solid var(--border); box-shadow: var(--shadow); z-index: 99; }
+            .nav-menu.active { display: flex; }
+            .menu-toggle { display: block; }
+            .form-row { grid-template-columns: 1fr; }
+            .newsletter-form { flex-direction: column; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .payment-grid { grid-template-columns: 1fr 1fr; }
+            .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+            .search-overlay { padding-top: 50px; }
+        }
+        @media (max-width: 400px) {
+            .payment-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== PROMO BANNER ===== -->
+<div id="promoBanner"></div>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+    <div class="container">
+        <a href="#inicio" class="logo">
+            <i class="fas fa-birthday-cake"></i>
+            <div class="logo-text">
+                <span class="logo-main">Pasteleria Fina</span>
+                <span class="logo-sub">Pasticié D' Evelyn</span>
+            </div>
+        </a>
+        <nav class="nav-menu" id="navMenu">
+            <a href="#inicio" class="active">Inicio</a>
+            <a href="#productos">Productos</a>
+            <a href="#bebidas">Bebidas</a>
+            <a href="#stock">En Stock</a>
+            <a href="#reservacion">Reservar</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+        <div class="header-icons">
+            <!-- SEARCH BTN -->
+            <button class="icon-btn" id="searchBtn" title="Buscar productos"><i class="fas fa-search"></i></button>
+            <a href="#" class="icon-btn"><i class="fas fa-heart"></i></a>
+            <a href="#" class="icon-btn cart-btn" id="cartBtn">
+                <i class="fas fa-shopping-basket"></i>
+                <span class="cart-count">0</span>
+            </a>
+        </div>
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+    </div>
+</header>
+
+<!-- ===== SEARCH OVERLAY ===== -->
+<div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+        <div class="search-input-wrap">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Buscar pasteles, cupcakes, bebidas…" autocomplete="off" spellcheck="false">
+            <button class="search-close-btn" id="searchCloseBtn"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+    <div class="search-results" id="searchResults">
+        <div class="search-hint">
+            <i class="fas fa-cookie-bite"></i>
+            Escribe el nombre de un producto, sabor o categoría
+        </div>
+    </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio">
+    <div class="hero-content">
+        <span class="hero-label">pasión y dedicación en cada postre</span>
+        <h1>Una dulce prueba de amor <br><span>en tus labios.</span></h1>
+        <p>Postres elaborados con los productos de la más alta calidad. Cada bocado es una experiencia inolvidable.</p>
+        <div class="hero-buttons">
+            <a href="#productos" class="btn btn-primary">Ver Productos</a>
+            <a href="#reservacion" class="btn btn-outline" style="color:#fff;border-color:#fff">Reservar Mesa</a>
+        </div>
+    </div>
+    <div class="hero-scroll"><i class="fas fa-chevron-down"></i></div>
+</section>
+
+<!-- ===== CATEGORÍAS ===== -->
+<section class="categories">
+    <div class="container">
+        <h2 class="section-title">Nuestras Especialidades</h2>
+        <p class="section-subtitle">Descubre nuestra variedad de delicias</p>
+        <div class="category-grid">
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400" alt="Pasteles">
+                </div>
+                <div class="category-info">
+                    <i class="fas fa-birthday-cake"></i>
+                    <h3>Pasteles</h3>
+                    <p>Cumpleaños, Bautizos, Bodas y eventos especiales</p>
+                    <a href="#productos" class="btn-link">Ver más <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=400" alt="Cupcakes">
+                </div>
+                <div class="category-info">
+                    <i class="fas fa-cookie"></i>
+                    <h3>Cupcakes</h3>
+                    <p>Delicados y decorados a mano</p>
+                    <a href="#productos" class="btn-link">Ver más <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400" alt="Bocaditos">
+                </div>
+                <div class="category-info">
+                    <i class="fas fa-cookie-bite"></i>
+                    <h3>Bocaditos</h3>
+                    <p>Sabores que encantarán a su paladar</p>
+                    <a href="#productos" class="btn-link">Ver más <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400" alt="Postres">
+                </div>
+                <div class="category-info">
+                    <i class="fas fa-ice-cream"></i>
+                    <h3>Postres</h3>
+                    <p>Tiramisú, cheesecakes y más</p>
+                    <a href="#productos" class="btn-link">Ver más <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400" alt="Bebidas">
+                </div>
+                <div class="category-info">
+                    <i class="fas fa-mug-hot"></i>
+                    <h3>Bebidas</h3>
+                    <p>Café, té, batidos y más</p>
+                    <a href="#bebidas" class="btn-link">Ver más <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PRODUCTOS ===== -->
+<section class="products" id="productos">
+    <div class="container">
+        <h2 class="section-title">Nuestros Productos</h2>
+        <p class="section-subtitle">Elige tu postre o pastel de tu preferencia</p>
+        <div class="product-filters">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="pasteles">Pasteles</button>
+            <button class="filter-btn" data-filter="cupcakes">Cupcakes</button>
+            <button class="filter-btn" data-filter="bocaditos">Bocaditos</button>
+            <button class="filter-btn" data-filter="postres">Postres</button>
+        </div>
+        <div class="product-grid">
+
+            <div class="product-card" data-category="pasteles">
+                <div class="product-badge bestseller">Más Vendido</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=400" alt="Torta de Bodas">
+                    <div class="product-overlay">
+                        <button class="action-btn add-to-cart" data-name="Torta de Bodas" data-price="800">
+                            <i class="fas fa-shopping-basket"></i> Agregar
+                        </button>
+                        <button class="action-btn wishlist"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Torta de Bodas</h3>
+                    <p class="product-desc">Keke de frutos secos, forrado con fondant y decoración elegante con rosas naturales</p>
+                    <div class="product-meta">
+                        <div class="product-price"><span class="current-price">S/800</span></div>
+                        <div class="product-rating"><i class="fas fa-star"></i><span>4.9</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="pasteles">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=400" alt="Torta Personalizada">
+                    <div class="product-overlay">
+                        <button class="action-btn add-to-cart" data-name="Torta Personalizada" data-price="150">
+                            <i class="fas fa-shopping-basket"></i> Agregar
+                        </button>
+                        <button class="action-btn wishlist"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Torta Personalizada</h3>
+                    <p class="product-desc">Keke de frutos secos con el forrado en fondant de tu preferencia</p>
+                    <div class="product-meta">
+                        <div class="product-price"><span class="current-price">S/150+</span></div>
+                        <div class="product-rating"><i class="fas fa-star"></i><span>4.8</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="pasteles">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1562440499-64c9a111f713?w=400" alt="Torta Temática">
+                    <div class="product-overlay">
+                        <button class="action-btn add-to-cart" data-name="Torta Temática" data-price="200">
+                            <i class="fas fa-shopping-basket"></i> Agregar
+                        </button>
+                        <button class="action-btn wishlist"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Torta Temática</h3>
+                    <p class="product-desc">Keke de tu preferencia con el diseño que deseas. Precio según modelo.</p>
+                    <div class="product-meta">
+                        <div class="product-price"><span class="current-price">S/180+</span></div>
+                        <div class="product-rating"><i class="fas fa-star"></i><span>4.6</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="cupcakes">
+                <div class="product-badge new">Nuevo</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=400" alt="Cupcakes de Fresa">
+                    <div class="product-overlay">
+                        <button class="action-btn add-to-cart" data-name="Cupcakes de Fresa" data-price="4">
+                            <i class="fas fa-shopping-basket"></i> Agregar
+                        </button>
+                        <button class="action-btn wishlist"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Cupcakes de Fresa</h3>
+                    <p class="product-desc">Con buttercream de fresa natural</p>
+                    <div class="product-meta">
+                        <div class="product-price"><span class="current-price">S/4</span><span style="font-size:0.75rem;color:var(--text-light)"> /ud</span></div>
+                        <div class="product-rating"><i class="fas fa-star"></i><span>4.9</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bocaditos">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400" alt="Bocaditos">
+                    <div class="product-overlay">
+                        <button class="action-btn add-to-cart" data-name="Bocaditos Surtidos x20" data-price="45">
+                            <i class="fas fa-shopping-basket"></i> Agregar
+                        </button>
+                        <button class="action-btn wishlist"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Bocaditos Surtidos</h3>
+                    <p class="product-desc">Variedad de bocaditos dulces y salados para eventos</p>
+                    <div class="product-meta">
+                        <div class="product-price"><span class="current-price">S/45</span></div>
+                        <div class="product-rating"><i class="fas fa-star"></i><span>4.7</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="postres">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400" alt="Mousse de Fresa">
+                    <div class="product-overlay">
+                        <button class="action-btn add-to-cart" data-name="Mousse de Fresa" data-price="8">
+                            <i class="fas fa-shopping-basket"></i> Agregar
+                        </button>
+                        <button class="action-btn wishlist"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Mousse de Fresa</h3>
+                    <p class="product-desc">Mousse cremoso de fresa con trozos de fresa fresca</p>
+                    <div class="product-meta">
+                        <div class="product-price"><span class="current-price">S/8</span></div>
+                        <div class="product-rating"><i class="fas fa-star"></i><span>4.9</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="postres">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400" alt="Tiramisú">
+                    <div class="product-overlay">
+                        <button class="action-btn add-to-cart" data-name="Tiramisú" data-price="12">
+                            <i class="fas fa-shopping-basket"></i> Agregar
+                        </button>
+                        <button class="action-btn wishlist"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Tiramisú</h3>
+                    <p class="product-desc">Clásico italiano con mascarpone y café espresso</p>
+                    <div class="product-meta">
+                        <div class="product-price"><span class="current-price">S/9</span></div>
+                        <div class="product-rating"><i class="fas fa-star"></i><span>5.0</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bocaditos">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400" alt="Galletas Decoradas">
+                    <div class="product-overlay">
+                        <button class="action-btn add-to-cart" data-name="Galletas Decoradas" data-price="3">
+                            <i class="fas fa-shopping-basket"></i> Agregar
+                        </button>
+                        <button class="action-btn wishlist"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Galletas Decoradas</h3>
+                    <p class="product-desc">Diseños personalizados con chocolate</p>
+                    <div class="product-meta">
+                        <div class="product-price"><span class="current-price">S/3</span><span style="font-size:0.75rem;color:var(--text-light)"> /ud</span></div>
+                        <div class="product-rating"><i class="fas fa-star"></i><span>4.7</span></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== BEBIDAS ===== -->
+<section class="drinks" id="bebidas">
+    <div class="container">
+        <h2 class="section-title">Bebidas</h2>
+        <p class="section-subtitle">El complemento perfecto para tus postres</p>
+        <div class="product-grid">
+
+            <div class="product-card" data-category="bebidas">
+                <div class="product-image" style="height:170px">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400" alt="Café Espresso">
+                    <div class="product-overlay">
+                        <button class="action-btn add-to-cart" data-name="Café Espresso" data-price="4">
+                            <i class="fas fa-shopping-basket"></i> Agregar
+                        </button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Café Espresso</h3>
+                    <p class="product-desc">Café de altura, intenso y pasado</p>
+                    <div class="product-meta">
+                        <div class="product-price"><span class="current-price">S/4</span></div>
+                        <div class="product-rating"><i class="fas fa-star"></i><span>4.8</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bebidas">
+                <div class="product-image" style="height:170px">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400" alt="Café Latte">
+                    <div class="product-overlay">
+                        <button class="action-btn add-to-cart" data-name="Café Latte" data-price="7">
+                            <i class="fas fa-shopping-basket"></i> Agregar
+                        </button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Café Latte</h3>
+                    <p class="product-desc">Espresso con leche</p>
+                    <div class="product-meta">
+                        <div class="product-price"><span class="current-price">S/7</span></div>
+                        <div class="product-rating"><i class="fas fa-star"></i><span>4.9</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bebidas">
+                <div class="product-image" style="height:170px">
+                    <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400" alt="Chocolate Caliente">
+                    <div class="product-overlay">
+                        <button class="action-btn add-to-cart" data-name="Chocolate Caliente" data-price="6">
+                            <i class="fas fa-shopping-basket"></i> Agregar
+                        </button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Chocolate Caliente</h3>
+                    <p class="product-desc">Chocolate artesanal con leche entera</p>
+                    <div class="product-meta">
+                        <div class="product-price"><span class="current-price">S/6</span></div>
+                        <div class="product-rating"><i class="fas fa-star"></i><span>4.9</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bebidas">
+                <div class="product-image" style="height:170px">
+                    <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=400" alt="Batido de Fresa">
+                    <div class="product-overlay">
+                        <button class="action-btn add-to-cart" data-name="Batido de Fresa" data-price="8">
+                            <i class="fas fa-shopping-basket"></i> Agregar
+                        </button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Batido de Fresa</h3>
+                    <p class="product-desc">Con fresas frescas de la región y leche</p>
+                    <div class="product-meta">
+                        <div class="product-price"><span class="current-price">S/8</span></div>
+                        <div class="product-rating"><i class="fas fa-star"></i><span>4.7</span></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== POSTRES EN STOCK ===== -->
+<section class="stock-section" id="stock">
+    <div class="container">
+        <h2 class="section-title">Postres en Stock Hoy</h2>
+        <p class="section-subtitle">Disponibilidad en tiempo real — actualizado diariamente</p>
+        <div class="stock-grid" id="stockGrid"></div>
+        <p style="text-align:center;margin-top:20px;font-size:0.78rem;color:var(--text-light)">
+            <i class="fas fa-circle" style="color:#4caf50;font-size:0.5rem"></i> Disponible &nbsp;
+            <i class="fas fa-circle" style="color:#ff9800;font-size:0.5rem"></i> Pocas unidades &nbsp;
+            <i class="fas fa-circle" style="color:#f44336;font-size:0.5rem"></i> Agotado
+        </p>
+    </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="nosotros">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-images">
+                <div class="about-img-main">
+                    <img src="https://images.unsplash.com/photo-1556217477-d325251ece38?w=600" alt="Nuestra Pastelería">
+                </div>
+                <div class="about-img-small">
+                    <img src="https://images.unsplash.com/photo-1583394293214-0b3e9c78c1c0?w=200" alt="Chef Pastelera">
+                </div>
+                <div class="about-badge">+6 años<br>de experiencia</div>
+            </div>
+            <div class="about-content">
+                <span class="about-label">Sobre Nosotros</span>
+                <h2>Tradición y pasión <br>en cada receta</h2>
+                <p>Desde 2022, Pasticié D' Evelyn fue cautivando los paladares con los postres de la más alta calidad y servicio. Nuestra Chef Pastelera combina técnicas profesionales con innovación creativa.</p>
+                <p>Usamos productos de la zona (frutas, verduras, etc.), dándole valor agregado a nuestros cultivos de la provincia y a los agricultores.</p>
+                <div class="stat-item">
+                    <span class="stat-num">100%</span>
+                    <span class="stat-label">Artesanal</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TESTIMONIALES ===== -->
+<section class="testimonials">
+    <div class="container">
+        <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+        <p class="section-subtitle">Experiencias que nos ayudan a mejorar cada día</p>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                <p>"El pastel de bodas superó todas nuestras expectativas. No solo era hermoso visualmente, sino que el sabor era increíble. ¡Todos nuestros invitados quedaron encantados!"</p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" alt="Laura M.">
+                    <div><h4>Laura Martínez</h4><span>Boda - Junio 2025</span></div>
+                </div>
+                <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            </div>
+            <div class="testimonial-card featured">
+                <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                <p>"Pedí cupcakes personalizados para el cumpleaños de mi hija y quedaron perfectos. La atención al detalle en la decoración fue impresionante. Sin duda volveré a pedir."</p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="Roberto S.">
+                    <div><h4>Roberto Sánchez</h4><span>Cumpleaños Infantil</span></div>
+                </div>
+                <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                <p>"Los bocaditos son los mejores que he probado. La textura, el sabor, todo perfecto. Los pedimos para un evento corporativo y fueron el centro de atención."</p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100" alt="Carmen R.">
+                    <div><h4>Carmen Ruiz</h4><span>Evento Corporativo</span></div>
+                </div>
+                <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== MÉTODO DE PAGO ===== -->
+<section class="payment-section" id="pagos">
+    <div class="container">
+        <h2 class="section-title">Métodos de Pago</h2>
+        <p class="section-subtitle">Elige la forma de pago que más te convenga</p>
+        <div class="payment-grid">
+            <div class="payment-card" onclick="openPayModal('yapeplin')">
+                <div class="pay-logos">
+                    <span class="pay-logo-badge yape">YAPE</span>
+                    <span class="pay-logo-badge plin">PLIN</span>
+                </div>
+                <div class="pay-label">QR vía Yape / Plin</div>
+            </div>
+            <div class="payment-card" onclick="openPayModal('pago')">
+                <div class="pay-logos">
+                    <span class="pay-logo-badge yape">YAPE</span>
+                    <span class="pay-logo-badge plin">PLIN</span>
+                </div>
+            </div>
+            <div class="payment-card" onclick="openPayModal('yape')">
+                <div class="pay-logos">
+                    <span class="pay-logo-badge yape" style="font-size:1.1rem;padding:8px 18px">yape</span>
+                </div>
+                <div class="pay-label">Solo Yape</div>
+            </div>
+            <div class="payment-card" onclick="openPayModal('tarjeta')">
+                <div class="pay-logos">
+                    <span class="pay-logo-badge visa">VISA</span>
+                    <span class="pay-logo-badge mastercard">MC</span>
+                </div>
+                <div class="pay-label">Débito y Crédito</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== RESERVACIÓN ===== -->
+<section class="reservation" id="reservacion">
+    <div class="container">
+        <h2 class="section-title">Reserva un Espacio</h2>
+        <p class="section-subtitle">Celebra con nosotros — reserva tu mesa para una ocasión especial</p>
+        <div class="reservation-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Nombre completo</label>
+                    <input type="text" placeholder="Tu nombre" id="resName">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> Teléfono / WhatsApp</label>
+                    <input type="tel" placeholder="+51 999 999 999" id="resPhone">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-calendar"></i> Fecha</label>
+                    <input type="date" id="resDate">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-clock"></i> Hora</label>
+                    <input type="time" id="resTime" min="15:00" max="22:00">
+                </div>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-users"></i> Cantidad de personas</label>
+                <select id="resGuests">
+                    <option value="">Selecciona</option>
+                    <option value="1-2">1 - 2 personas</option>
+                    <option value="3-5">3 - 5 personas</option>
+                    <option value="6-10">6 - 10 personas</option>
+                    <option value="10+">Más de 10 personas</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-utensils"></i> ¿Qué deseas consumir? <span class="form-optional">(opcional)</span></label>
+                <textarea id="resFood" placeholder="Ej: Torta personalizada + bocaditos + café para 5 personas..."></textarea>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="submitReservation()" style="margin-top:8px">
+                <i class="fas fa-check-circle"></i> Confirmar Reservación
+            </button>
+            <div class="reservation-success" id="resSuccess">
+                <i class="fas fa-check-circle"></i>
+                <h3>¡Reservación enviada!</h3>
+                <p style="color:rgba(255,255,255,0.7);font-size:0.88rem">Nos comunicaremos contigo a la brevedad para confirmar.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== BUZÓN ===== -->
+<section class="buzon" id="recomendaciones">
+    <div class="container">
+        <h2 class="section-title">Buzón de Recomendaciones</h2>
+        <p class="section-subtitle">Tu opinión nos ayuda a mejorar y crear nuevos sabores</p>
+        <div class="buzon-form">
+            <div class="form-row" style="margin-bottom:0">
+                <div class="form-group">
+                    <label for="buzonNombre"><i class="fas fa-user" style="color:var(--primary)"></i> Nombre <span class="form-optional" style="color:var(--text-light)">(opcional)</span></label>
+                    <input type="text" id="buzonNombre" placeholder="Tu nombre">
+                </div>
+                <div class="form-group">
+                    <label for="buzonTipo"><i class="fas fa-tag" style="color:var(--primary)"></i> Tipo de recomendación</label>
+                    <select id="buzonTipo">
+                        <option value="">Selecciona</option>
+                        <option value="nuevo-sabor">Nuevo sabor o producto</option>
+                        <option value="mejora">Mejora de producto existente</option>
+                        <option value="servicio">Servicio al cliente</option>
+                        <option value="ambiente">Ambiente / local</option>
+                        <option value="precio">Precios</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="buzonMensaje"><i class="fas fa-comment-dots" style="color:var(--primary)"></i> Tu recomendación</label>
+                <textarea id="buzonMensaje" placeholder="Cuéntanos qué nuevo sabor te gustaría probar, o cómo podemos mejorar..."></textarea>
+            </div>
+            <div class="form-group">
+                <label style="font-size:0.82rem;color:var(--text);font-weight:600">¿Cómo calificarías tu experiencia?</label>
+                <div id="starRating" style="display:flex;gap:8px;font-size:1.6rem;cursor:pointer">
+                    <i class="far fa-star" data-val="1" style="color:var(--gold)"></i>
+                    <i class="far fa-star" data-val="2" style="color:var(--gold)"></i>
+                    <i class="far fa-star" data-val="3" style="color:var(--gold)"></i>
+                    <i class="far fa-star" data-val="4" style="color:var(--gold)"></i>
+                    <i class="far fa-star" data-val="5" style="color:var(--gold)"></i>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="submitBuzon()">
+                <i class="fas fa-paper-plane"></i> Enviar Recomendación
+            </button>
+            <div class="buzon-success" id="buzonSuccess">
+                <i class="fas fa-heart" style="color:var(--primary)"></i>
+                <h3 style="font-size:1.1rem;margin-bottom:6px">¡Gracias por tu recomendación!</h3>
+                <p style="color:var(--text-light);font-size:0.85rem">Leemos cada mensaje con mucho cariño 💕</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section class="newsletter">
+    <div class="container">
+        <div class="newsletter-content">
+            <div class="newsletter-icon"><i class="fas fa-envelope-open-text"></i></div>
+            <h2>Recibe nuestras novedades dulces</h2>
+            <p>Suscríbete y entérate de las nuevas novedades que tenemos para ti.</p>
+            <form class="newsletter-form" onsubmit="return false;">
+                <input type="email" placeholder="Tu correo electrónico" required>
+                <button type="submit" class="btn btn-primary">Suscribirme</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONTACTO ===== -->
+<section class="contact-strip" id="contacto">
+    <div class="container">
+        <div class="contact-cta whatsapp" onclick="window.open('https://wa.me/51989818561?text=Hola! Me comunico desde la web, quisiera hacer un pedido 🎂','_blank')" style="cursor:pointer;text-decoration:none">
+            <i class="fab fa-whatsapp"></i>
+            <h3>Habla con nosotros</h3>
+            <p>Escríbenos por WhatsApp para pedidos, consultas o pedidos especiales</p>
+            <span class="btn btn-whatsapp" style="margin-top:4px"><i class="fab fa-whatsapp"></i> +51 989 818 561</span>
+        </div>
+        <div class="contact-cta maps" onclick="window.open('https://www.bing.com/maps/search?mepi=57%7E%7EEmbedded%7ELargeMapLink&ty=18&v=2&sV=1&qpvt=AV.+H%C3%A9roes+de+Cenepa+SN%2C+Chincheros%2C+Apur%C3%ADmac+maps&FORM=MIRE&q=Avenida+H%C3%A9roes+Del+Cenepa%2C+Chincheros%2C+03851%2C+Apur%C3%ADmac&ppois=-13.516287500262_-73.7174475996651_Avenida+H%C3%A9roes+Del+Cenepa%2C+Chincheros%2C+03851%2C+Apur%C3%ADmac_%7E&cp=-13.514387%7E-73.721636&lvl=15.6&style=r')" style="cursor:pointer">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>Encuéntranos</h3>
+            <p>AV. Héroes de Cenepa SN, Chincheros, Apurímac</p>
+            <span class="btn" style="background:#fff;color:#4285f4;margin-top:4px"><i class="fas fa-directions"></i> Ver en Maps</span>
+        </div>
+        <div class="contact-cta" style="background:var(--card-bg)">
+            <i class="fas fa-clock"></i>
+            <h3>Horario de atención</h3>
+            <p>Lunes a Domingo<br><strong>3:00 pm – 10:00 pm</strong></p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#inicio" class="logo" style="margin-bottom:14px;display:inline-flex">
+                    <i class="fas fa-birthday-cake" style="color:var(--primary)"></i>
+                    <div class="logo-text">
+                        <span class="logo-main">Pasteleria Fina</span>
+                        <span class="logo-sub">Pasticié D' Evelyn</span>
+                    </div>
+                </a>
+                <p>Una dulce prueba de amor en tus labios</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://wa.me/51989818561" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#bebidas">Bebidas</a></li>
+                    <li><a href="#stock">En Stock</a></li>
+                    <li><a href="#reservacion">Reservar</a></li>
+                    <li><a href="#recomendaciones">Recomendaciones</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Productos</h4>
+                <ul>
+                    <li><a href="#">Pasteles</a></li>
+                    <li><a href="#">Cupcakes</a></li>
+                    <li><a href="#">Bocaditos</a></li>
+                    <li><a href="#">Postres</a></li>
+                    <li><a href="#">Bebidas</a></li>
+                    <li><a href="#">Pedidos Personalizados</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contáctanos</h4>
+                <p><i class="fas fa-map-marker-alt"></i> AV. Héroes de Cenepa SN, Chincheros, Apurímac</p>
+                <p><i class="fas fa-phone"></i> +51 989 818 561</p>
+                <p><i class="fas fa-envelope"></i> hola@pasticiedeevelyn.com</p>
+                <p><i class="fas fa-clock"></i> Lun - Dom: 3:00 pm - 10:00 pm</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Pasticié D' Evelyn. Todos los derechos reservados.</p>
+            <div class="footer-payments">
+                <i class="fab fa-cc-visa" title="Visa"></i>
+                <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== CART SIDEBAR ===== -->
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h3><i class="fas fa-shopping-basket"></i> Tu Canasta</h3>
+        <button class="close-cart" id="closeCart"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <div class="cart-empty">
+            <i class="fas fa-shopping-basket"></i>
+            <p>Tu canasta está vacía</p>
+            <span>¡Agrega algunos postres!</span>
+        </div>
+    </div>
+    <div class="cart-footer">
+        <div class="cart-total"><span>Total:</span><span id="cartTotal">S/0.00</span></div>
+        <button class="btn btn-primary btn-block" onclick="finalizarPedido()">
+            <i class="fas fa-check-circle"></i> Finalizar Pedido
+        </button>
+    </div>
+</div>
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<!-- ===== PAYMENT MODAL ===== -->
+<div class="modal-overlay" id="payModal">
+    <div class="modal">
+        <button class="modal-close" onclick="closePayModal()"><i class="fas fa-times"></i></button>
+        <h3 id="payModalTitle">Pagar con Yape / Plin</h3>
+        <div id="payModalBody"></div>
+    </div>
+</div>
+
+<!-- ===== PROMO MODAL ===== -->
+<div class="modal-overlay" id="promoModal">
+    <div class="modal">
+        <button class="modal-close" onclick="document.getElementById('promoModal').classList.remove('show')"><i class="fas fa-times"></i></button>
+        <div id="promoModalBody"></div>
+    </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMessage">Producto agregado</span></div>
+
+<script>
+// ========== PRODUCT DATABASE (for search) ==========
+const PRODUCTS_DB = [
+    // Pasteles
+    { name: 'Torta de Bodas', desc: 'Keke de frutos secos, forrado con fondant y decoración elegante con rosas naturales', price: 800, priceLabel: 'S/800', category: 'pasteles', img: 'https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=400', section: '#productos' },
+    { name: 'Torta Personalizada', desc: 'Keke de frutos secos con el forrado en fondant de tu preferencia', price: 150, priceLabel: 'S/150+', category: 'pasteles', img: 'https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=400', section: '#productos' },
+    { name: 'Torta Temática', desc: 'Keke de tu preferencia con el diseño que deseas. Precio según modelo.', price: 180, priceLabel: 'S/180+', category: 'pasteles', img: 'https://images.unsplash.com/photo-1562440499-64c9a111f713?w=400', section: '#productos' },
+    // Cupcakes
+    { name: 'Cupcakes de Fresa', desc: 'Con buttercream de fresa natural', price: 4, priceLabel: 'S/4 /ud', category: 'cupcakes', img: 'https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=400', section: '#productos' },
+    // Bocaditos
+    { name: 'Bocaditos Surtidos', desc: 'Variedad de bocaditos dulces y salados para eventos', price: 45, priceLabel: 'S/45', category: 'bocaditos', img: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400', section: '#productos' },
+    { name: 'Galletas Decoradas', desc: 'Diseños personalizados con chocolate', price: 3, priceLabel: 'S/3 /ud', category: 'bocaditos', img: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400', section: '#productos' },
+    // Postres
+    { name: 'Mousse de Fresa', desc: 'Mousse cremoso de fresa con trozos de fresa fresca', price: 8, priceLabel: 'S/8', category: 'postres', img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400', section: '#productos' },
+    { name: 'Tiramisú', desc: 'Clásico italiano con mascarpone y café espresso', price: 9, priceLabel: 'S/9', category: 'postres', img: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400', section: '#productos' },
+    // Bebidas
+    { name: 'Café Espresso', desc: 'Café de altura, intenso y pasado', price: 4, priceLabel: 'S/4', category: 'bebidas', img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400', section: '#bebidas' },
+    { name: 'Café Latte', desc: 'Espresso con leche', price: 7, priceLabel: 'S/7', category: 'bebidas', img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400', section: '#bebidas' },
+    { name: 'Chocolate Caliente', desc: 'Chocolate artesanal con leche entera', price: 6, priceLabel: 'S/6', category: 'bebidas', img: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400', section: '#bebidas' },
+    { name: 'Batido de Fresa', desc: 'Con fresas frescas de la región y leche', price: 8, priceLabel: 'S/8', category: 'bebidas', img: 'https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=400', section: '#bebidas' },
+];
+
+const CATEGORY_LABELS = {
+    pasteles: 'Pasteles 🎂',
+    cupcakes: 'Cupcakes 🧁',
+    bocaditos: 'Bocaditos 🍪',
+    postres: 'Postres 🍮',
+    bebidas: 'Bebidas ☕'
+};
+
+// ========== SEARCH ENGINE ==========
+const searchOverlay = document.getElementById('searchOverlay');
+const searchInput   = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
+const searchBtn     = document.getElementById('searchBtn');
+const searchCloseBtn = document.getElementById('searchCloseBtn');
+
+function openSearch() {
+    searchOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => searchInput.focus(), 100);
+}
+
+function closeSearch() {
+    searchOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+    searchInput.value = '';
+    renderSearchHint();
+}
+
+function renderSearchHint() {
+    searchResults.innerHTML = `<div class="search-hint"><i class="fas fa-cookie-bite"></i>Escribe el nombre de un producto, sabor o categoría</div>`;
+}
+
+function highlight(text, query) {
+    if (!query) return text;
+    const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return text.replace(new RegExp(`(${escaped})`, 'gi'), '<span class="hl">$1</span>');
+}
+
+function performSearch(query) {
+    const q = query.trim().toLowerCase();
+    if (!q) { renderSearchHint(); return; }
+
+    const results = PRODUCTS_DB.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        p.desc.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        CATEGORY_LABELS[p.category].toLowerCase().includes(q)
+    );
+
+    if (!results.length) {
+        searchResults.innerHTML = `
+            <div class="search-no-results">
+                <i class="fas fa-search"></i>
+                <strong>Sin resultados para "${query}"</strong>
+                Intenta buscar: torta, cupcake, café, fresa, mousse…
+            </div>`;
+        return;
+    }
+
+    // Group by category
+    const grouped = {};
+    results.forEach(p => {
+        if (!grouped[p.category]) grouped[p.category] = [];
+        grouped[p.category].push(p);
+    });
+
+    let html = `<div class="search-count">${results.length} resultado${results.length !== 1 ? 's' : ''} encontrado${results.length !== 1 ? 's' : ''}</div>`;
+
+    Object.keys(grouped).forEach(cat => {
+        html += `<div class="search-category-label">${CATEGORY_LABELS[cat] || cat}</div>`;
+        grouped[cat].forEach(p => {
+            html += `
+                <div class="search-result-item" onclick="goToProduct('${p.section}', '${p.name}')">
+                    <img class="search-result-img" src="${p.img}" alt="${p.name}" onerror="this.style.display='none'">
+                    <div class="search-result-info">
+                        <span class="s-cat">${p.category}</span>
+                        <h4>${highlight(p.name, query)}</h4>
+                        <p>${highlight(p.desc, query)}</p>
+                    </div>
+                    <div class="search-result-price">${p.priceLabel}</div>
+                    <button class="search-add-btn" title="Agregar al carrito" onclick="event.stopPropagation(); addFromSearch('${p.name.replace(/'/g,"\\'")}', ${p.price})">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>`;
+        });
+    });
+
+    searchResults.innerHTML = html;
+}
+
+function goToProduct(section, name) {
+    closeSearch();
+    setTimeout(() => {
+        const el = document.querySelector(section);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 300);
+}
+
+function addFromSearch(name, price) {
+    const existing = cart.find(i => i.name === name);
+    existing ? existing.quantity++ : cart.push({ name, price, quantity: 1 });
+    updateCart();
+    showToast(`${name} agregado 🛒`);
+}
+
+searchBtn.addEventListener('click', e => { e.preventDefault(); openSearch(); });
+searchCloseBtn.addEventListener('click', closeSearch);
+searchOverlay.addEventListener('click', e => { if (e.target === searchOverlay) closeSearch(); });
+
+searchInput.addEventListener('input', () => performSearch(searchInput.value));
+searchInput.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
+
+// Open search with keyboard shortcut Ctrl+K / Cmd+K
+document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openSearch(); }
+    if (e.key === 'Escape' && searchOverlay.classList.contains('active')) closeSearch();
+});
+
+// ========== PROMO DATES ==========
+const promos = [
+    { name:"San Valentín", month:2, day:14, daysBeforeStart:14, daysBeforeEnd:0, emoji:"💝", msg:"¡14 de Febrero! Tortas de amor con 15% de descuento.", discount:"15% OFF en tortas", img:"https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=500", color:"#e91e63" },
+    { name:"Día de la Madre", month:5, day:11, daysBeforeStart:10, daysBeforeEnd:0, emoji:"💐", msg:"¡Día de la Madre! Cupcakes y tortas especiales para mamá con 10% de descuento.", discount:"10% OFF para mamá", img:"https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=500", color:"#9c27b0" },
+    { name:"Fiestas Patrias", month:7, day:28, daysBeforeStart:7, daysBeforeEnd:2, emoji:"🇵🇪", msg:"¡Fiestas Patrias! Bocaditos y pasteles especiales para celebrar el Perú.", discount:"Bocaditos 2x1", img:"https://images.unsplash.com/photo-1551024601-bec78aea704b?w=500", color:"#c62828" },
+    { name:"Navidad", month:12, day:25, daysBeforeStart:15, daysBeforeEnd:0, emoji:"🎄", msg:"¡Navidad! Pasteles temáticos navideños y panetones artesanales.", discount:"Postres navideños especiales", img:"https://images.unsplash.com/photo-1510771463146-e89e6e86560e?w=500", color:"#388e3c" },
+    { name:"Año Nuevo", month:1, day:1, daysBeforeStart:5, daysBeforeEnd:1, emoji:"🎆", msg:"¡Año Nuevo! Brinda con nuestros postres y tortas de celebración.", discount:"Tortas con diseño de Año Nuevo", img:"https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=500", color:"#f57c00" }
+];
+
+function getActivePromo() {
+    const now = new Date(), year = now.getFullYear();
+    for (const p of promos) {
+        const festDay = new Date(year, p.month - 1, p.day);
+        const startShow = new Date(festDay); startShow.setDate(startShow.getDate() - p.daysBeforeStart);
+        const endShow = new Date(festDay); endShow.setDate(endShow.getDate() + p.daysBeforeEnd + 1);
+        if (now >= startShow && now < endShow) return { ...p, festDay };
+    }
+    return null;
+}
+
+function getRemainingTime(festDay) {
+    const diff = festDay - new Date();
+    if (diff <= 0) return { days:0, hours:0, mins:0, secs:0 };
+    return { days: Math.floor(diff/86400000), hours: Math.floor((diff%86400000)/3600000), mins: Math.floor((diff%3600000)/60000), secs: Math.floor((diff%60000)/1000) };
+}
+
+function initPromo() {
+    const promo = getActivePromo();
+    if (!promo) return;
+    const banner = document.getElementById('promoBanner');
+    banner.innerHTML = `<i class="fas fa-gift"></i> ${promo.emoji} <strong>Promoción ${promo.name}</strong>: ${promo.discount} <i class="fas fa-gift"></i>`;
+    banner.style.background = promo.color;
+    banner.classList.add('show');
+    if (!sessionStorage.getItem('promoDismissed')) setTimeout(() => showPromoModal(promo), 1800);
+}
+
+function showPromoModal(promo) {
+    const body = document.getElementById('promoModalBody');
+    const r = getRemainingTime(promo.festDay);
+    body.innerHTML = `
+        <img src="${promo.img}" alt="${promo.name}" class="promo-modal-img">
+        <span class="promo-tag">${promo.emoji} Promoción Especial</span>
+        <h3 style="margin-bottom:8px">${promo.name}</h3>
+        <p style="font-size:0.9rem;color:var(--text-light);margin-bottom:14px">${promo.msg}</p>
+        <div style="background:var(--secondary);border-radius:10px;padding:10px 14px;margin-bottom:14px;text-align:center"><span style="font-size:1.1rem;font-weight:800;color:var(--primary)">${promo.discount}</span></div>
+        <div class="promo-countdown" id="promoCountdown">
+            <div class="countdown-item"><span class="num" id="cd-d">${r.days}</span><span class="lbl">días</span></div>
+            <div class="countdown-item"><span class="num" id="cd-h">${r.hours}</span><span class="lbl">horas</span></div>
+            <div class="countdown-item"><span class="num" id="cd-m">${r.mins}</span><span class="lbl">min</span></div>
+            <div class="countdown-item"><span class="num" id="cd-s">${r.secs}</span><span class="lbl">seg</span></div>
+        </div>
+        <button class="btn btn-whatsapp btn-block" style="margin-top:18px" onclick="window.open('https://wa.me/51989818561?text=Hola! Vi la promo de ${encodeURIComponent(promo.name)} en su web 🎂','_blank')"><i class="fab fa-whatsapp"></i> Pedir ahora</button>`;
+    document.getElementById('promoModal').classList.add('show');
+    sessionStorage.setItem('promoDismissed', '1');
+    const tick = setInterval(() => {
+        const r2 = getRemainingTime(promo.festDay);
+        const d = document.getElementById('cd-d');
+        if (!d) { clearInterval(tick); return; }
+        d.textContent = r2.days;
+        document.getElementById('cd-h').textContent = r2.hours;
+        document.getElementById('cd-m').textContent = r2.mins;
+        document.getElementById('cd-s').textContent = r2.secs;
+    }, 1000);
+}
+
+// ========== STOCK ==========
+const stockItems = [
+    { icon:'🎂', name:'Torta de Chocolate', qty:'Disponible', status:'available' },
+    { icon:'🍓', name:'Mousse de Fresa', qty:'3 unidades', status:'low' },
+    { icon:'🧁', name:'Cupcakes Fresa', qty:'Disponible', status:'available' },
+    { icon:'☕', name:'Tiramisú', qty:'Agotado hoy', status:'out' },
+    { icon:'🍰', name:'Cheesecake', qty:'Disponible', status:'available' },
+    { icon:'🍩', name:'Bocaditos Surtidos', qty:'10+ porciones', status:'available' },
+    { icon:'🍮', name:'Flan de Caramelo', qty:'2 unidades', status:'low' },
+    { icon:'🥧', name:'Tarta de Manzana', qty:'Disponible', status:'available' },
+];
+
+function renderStock() {
+    document.getElementById('stockGrid').innerHTML = stockItems.map(s => `
+        <div class="stock-item">
+            <div class="stock-icon">${s.icon}</div>
+            <div class="stock-info">
+                <h4>${s.name}</h4>
+                <div class="qty">${s.qty}</div>
+                <span class="stock-badge ${s.status==='low'?'low':s.status==='out'?'out':''}">
+                    ${s.status==='available'?'✓ Disponible':s.status==='low'?'⚡ Pocas unidades':'✗ Agotado'}
+                </span>
+            </div>
+            <div class="stock-dot ${s.status}"></div>
+        </div>`).join('');
+}
+
+// ========== PAYMENT MODAL ==========
+const payConfigs = {
+    yapeplin: { title:'Pagar con Yape / Plin', body:`<p style="font-size:0.88rem;color:var(--text-light);margin-bottom:16px">Escanea el código QR con tu app Yape o Plin</p><div style="background:#f5f5f5;border-radius:14px;padding:24px;text-align:center;margin-bottom:16px"><i class="fas fa-qrcode" style="font-size:5rem;color:var(--secondary);opacity:0.3"></i><p style="font-size:0.8rem;color:var(--text-light);margin-top:8px">Código QR de pago</p></div><div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap"><span class="pay-logo-badge yape" style="font-size:0.9rem;padding:6px 16px">YAPE</span><span class="pay-logo-badge plin" style="font-size:0.9rem;padding:6px 16px">PLIN</span></div><div style="background:var(--cream-dark);border-radius:10px;padding:12px;font-size:0.83rem"><b>Número:</b> +51 989 818 561<br><b>A nombre de:</b> Evelyn Pasticié<br><b>Límites:</b> Min S/5 — Max S/500</div>` },
+    yape: { title:'Pagar con Yape', body:`<div style="text-align:center;margin-bottom:16px"><span class="pay-logo-badge yape" style="font-size:1.1rem;padding:8px 24px">yape</span></div><div style="background:#f5f5f5;border-radius:14px;padding:24px;text-align:center;margin-bottom:16px"><i class="fas fa-qrcode" style="font-size:5rem;color:#7b2d8b;opacity:0.4"></i><p style="font-size:0.8rem;color:var(--text-light);margin-top:8px">Código QR Yape</p></div><div style="background:var(--cream-dark);border-radius:10px;padding:12px;font-size:0.83rem"><b>Número Yape:</b> +51 989 818 561<br><b>Límites:</b> Min S/10 — Max S/500</div>` },
+    pagoefectivo: { title:'Pagar vía PagoEfectivo', body:`<span class="pay-logo-badge pagoefectivo" style="margin-bottom:12px;display:inline-block;font-size:0.85rem;padding:6px 16px">◆ PagoEfectivo</span><p style="font-size:0.85rem;color:var(--text-light);margin-bottom:14px">Genera tu código de pago y págalo en cualquier agente autorizado.</p><div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap"><span class="pay-logo-badge yape">YAPE</span><span class="pay-logo-badge plin">PLIN</span></div><div style="background:var(--cream-dark);border-radius:10px;padding:12px;font-size:0.83rem"><b>Límites:</b> Min S/5 — Max S/500<br>Se genera código al confirmar pedido.</div>` },
+    tarjeta: { title:'Pagar con Tarjeta', body:`<div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap"><span class="pay-logo-badge visa" style="font-size:0.9rem;padding:6px 16px">VISA</span><span class="pay-logo-badge mastercard" style="font-size:0.9rem;padding:6px 16px">Mastercard</span></div><div style="margin-bottom:12px"><label style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:5px">Número de tarjeta</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid var(--border);font-size:0.9rem;outline:none"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px"><div><label style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:5px">Vencimiento</label><input type="text" placeholder="MM/AA" maxlength="5" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid var(--border);font-size:0.9rem;outline:none"></div><div><label style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:5px">CVV</label><input type="text" placeholder="123" maxlength="4" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid var(--border);font-size:0.9rem;outline:none"></div></div><div style="background:var(--secondary);border-radius:10px;padding:10px 12px;font-size:0.8rem;color:rgba(255,255,255,0.7)"><i class="fas fa-lock" style="color:var(--primary)"></i> Pago seguro — Límite S/5 a S/20,000</div><button class="btn btn-primary btn-block" style="margin-top:14px" onclick="showToast('Procesando pago...');closePayModal()"><i class="fas fa-credit-card"></i> Pagar ahora</button>` }
+};
+
+function openPayModal(type) {
+    const cfg = payConfigs[type] || payConfigs.yapeplin;
+    document.getElementById('payModalTitle').textContent = cfg.title;
+    document.getElementById('payModalBody').innerHTML = cfg.body;
+    document.getElementById('payModal').classList.add('show');
+}
+function closePayModal() { document.getElementById('payModal').classList.remove('show'); }
+
+// ========== RESERVATION ==========
+function submitReservation() {
+    const name = document.getElementById('resName').value.trim();
+    const date = document.getElementById('resDate').value;
+    const time = document.getElementById('resTime').value;
+    const guests = document.getElementById('resGuests').value;
+    if (!name || !date || !time || !guests) { showToast('Por favor completa los campos requeridos'); return; }
+    const food = document.getElementById('resFood').value;
+    const msg = `Hola! Quisiera reservar un espacio 🎂\n*Nombre:* ${name}\n*Fecha:* ${date}\n*Hora:* ${time}\n*Personas:* ${guests}${food?'\n*Preferencias:* '+food:''}`;
+    window.open(`https://wa.me/51989818561?text=${encodeURIComponent(msg)}`, '_blank');
+    document.getElementById('resSuccess').style.display = 'block';
+    document.querySelector('.reservation-form button').style.display = 'none';
+    setTimeout(() => {
+        document.getElementById('resSuccess').style.display = 'none';
+        document.querySelector('.reservation-form button').style.display = '';
+        ['resName','resPhone','resDate','resTime','resFood'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('resGuests').value = '';
+    }, 5000);
+}
+
+// ========== BUZON ==========
+let buzonRating = 0;
+document.addEventListener('DOMContentLoaded', () => {
+    const stars = document.querySelectorAll('#starRating i');
+    stars.forEach(s => {
+        s.addEventListener('click', () => {
+            buzonRating = parseInt(s.dataset.val);
+            stars.forEach((st, i) => { st.className = i < buzonRating ? 'fas fa-star' : 'far fa-star'; });
+        });
+        s.addEventListener('mouseover', () => {
+            const val = parseInt(s.dataset.val);
+            stars.forEach((st, i) => { st.className = i < val ? 'fas fa-star' : 'far fa-star'; });
+        });
+        s.addEventListener('mouseout', () => {
+            stars.forEach((st, i) => { st.className = i < buzonRating ? 'fas fa-star' : 'far fa-star'; });
+        });
+    });
+});
+
+function submitBuzon() {
+    const msg = document.getElementById('buzonMensaje').value.trim();
+    if (!msg) { showToast('Escribe tu recomendación'); return; }
+    document.getElementById('buzonSuccess').style.display = 'block';
+    document.querySelector('.buzon-form button').style.display = 'none';
+    ['buzonNombre','buzonMensaje'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('buzonTipo').value = '';
+    buzonRating = 0;
+    document.querySelectorAll('#starRating i').forEach(s => s.className = 'far fa-star');
+    setTimeout(() => {
+        document.getElementById('buzonSuccess').style.display = 'none';
+        document.querySelector('.buzon-form button').style.display = '';
+    }, 4000);
+}
+
+// ========== CART ==========
+let cart = [];
+const cartBtn = document.getElementById('cartBtn');
+const cartSidebar = document.getElementById('cartSidebar');
+const closeCartBtn = document.getElementById('closeCart');
+const cartOverlay = document.getElementById('cartOverlay');
+const cartItems = document.getElementById('cartItems');
+const cartTotal = document.getElementById('cartTotal');
+const cartCount = document.querySelector('.cart-count');
+
+function openCart() { cartSidebar.classList.add('active'); cartOverlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+function closeCartSidebar() { cartSidebar.classList.remove('active'); cartOverlay.classList.remove('active'); document.body.style.overflow = ''; }
+
+cartBtn.addEventListener('click', e => { e.preventDefault(); openCart(); });
+closeCartBtn.addEventListener('click', closeCartSidebar);
+cartOverlay.addEventListener('click', closeCartSidebar);
+
+function showToast(msg) {
+    document.getElementById('toastMessage').textContent = msg;
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function updateCart() {
+    if (!cart.length) {
+        cartItems.innerHTML = `<div class="cart-empty"><i class="fas fa-shopping-basket"></i><p>Tu canasta está vacía</p><span>¡Agrega algunos dulces!</span></div>`;
+        cartTotal.textContent = 'S/0.00'; cartCount.textContent = '0'; return;
+    }
+    cartItems.innerHTML = '';
+    let total = 0, count = 0;
+    cart.forEach((item, idx) => {
+        total += item.price * item.quantity; count += item.quantity;
+        const el = document.createElement('div');
+        el.className = 'cart-item';
+        el.innerHTML = `<div class="cart-item-details"><h4>${item.name}</h4><p>S/${item.price.toFixed(2)} c/u</p></div><div class="cart-item-qty"><button class="qty-btn minus" data-index="${idx}">−</button><span>${item.quantity}</span><button class="qty-btn plus" data-index="${idx}">+</button></div><div class="cart-item-price">S/${(item.price*item.quantity).toFixed(2)}</div><button class="remove-item" data-index="${idx}"><i class="fas fa-trash-alt"></i></button>`;
+        cartItems.appendChild(el);
+    });
+    cartTotal.textContent = `S/${total.toFixed(2)}`;
+    cartCount.textContent = count;
+    document.querySelectorAll('.qty-btn.minus').forEach(btn => btn.addEventListener('click', e => {
+        const i = +e.currentTarget.dataset.index;
+        cart[i].quantity > 1 ? cart[i].quantity-- : cart.splice(i, 1); updateCart();
+    }));
+    document.querySelectorAll('.qty-btn.plus').forEach(btn => btn.addEventListener('click', e => {
+        cart[+e.currentTarget.dataset.index].quantity++; updateCart();
+    }));
+    document.querySelectorAll('.remove-item').forEach(btn => btn.addEventListener('click', e => {
+        cart.splice(+e.currentTarget.dataset.index, 1); updateCart(); showToast('Producto eliminado');
+    }));
+}
+
+document.querySelectorAll('.add-to-cart').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const name = btn.dataset.name;
+        const price = parseFloat(btn.dataset.price);
+        const existing = cart.find(i => i.name === name);
+        existing ? existing.quantity++ : cart.push({ name, price, quantity: 1 });
+        updateCart(); showToast(`${name} agregado`);
+    });
+});
+
+function finalizarPedido() {
+    if (!cart.length) { showToast('Tu canasta está vacía'); return; }
+    const lines = cart.map(i => `• ${i.name} x${i.quantity} = S/${(i.price*i.quantity).toFixed(2)}`).join('\n');
+    const total = cart.reduce((s, i) => s + i.price*i.quantity, 0);
+    const msg = `Hola! Quisiera hacer el siguiente pedido 🎂\n\n${lines}\n\n*Total: S/${total.toFixed(2)}*\n\n¿Cómo puedo pagarlo?`;
+    window.open(`https://wa.me/51989818561?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ========== MENU TOGGLE ==========
+document.getElementById('menuToggle').addEventListener('click', () => {
+    document.getElementById('navMenu').classList.toggle('active');
+});
+
+// ========== FILTER ==========
+document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.product-card').forEach(c => {
+            c.style.display = (f === 'all' || c.dataset.category === f) ? 'block' : 'none';
+        });
+    });
+});
+
+// ========== HEADER SCROLL ==========
+window.addEventListener('scroll', () => {
+    document.querySelector('.header').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ========== MODAL OVERLAYS ==========
+document.getElementById('payModal').addEventListener('click', e => { if (e.target === document.getElementById('payModal')) closePayModal(); });
+document.getElementById('promoModal').addEventListener('click', e => { if (e.target === document.getElementById('promoModal')) document.getElementById('promoModal').classList.remove('show'); });
+
+// ========== INIT ==========
+renderStock();
+initPromo();
+</script>
+</body>
+</html>
